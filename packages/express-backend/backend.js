@@ -39,6 +39,10 @@ const findUserByName = (name) => {
   return users["users_list"].filter((user) => user["name"] === name);
 };
 
+const findUserByNameAndJob = (name, job) => {
+    return users["users_list"].filter((user) => (user["job"] === job && user["name"] === name));
+};
+
 const addUser = (user) => {
   users["users_list"].push(user);
   return user;
@@ -55,6 +59,17 @@ app.listen(port, () => {
   console.log(`Example app listening at http://localhost:${port}`);
 });
 
+app.get("/users", (req, res) => {
+  const name = req.query.name;
+  const job = req.query.job;
+  if (job != undefined && name != undefined) {
+    let result = findUserByNameAndJob(name,job);
+    result = { users_list: result };
+    res.send(result);
+  } else {
+    res.send(users);
+  }
+});
 
 app.get("/users", (req, res) => {
   const name = req.query.name;
@@ -66,6 +81,7 @@ app.get("/users", (req, res) => {
     res.send(users);
   }
 });
+
 
 app.get("/users/:id", (req, res) => {
   const id = req.params["id"]; //or req.params.id
