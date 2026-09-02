@@ -82,3 +82,17 @@ app.post("/users", (req, res) => {
   addUser(userToAdd);
   res.send();
 });
+
+app.delete("/users/:id", (req, res) => {
+  const id = req.params.id;
+
+  const itemIndex = users.users_list.findIndex(user => user.id === id);
+
+  if (itemIndex === -1) {
+    return res.status(404).json({ message: "Resource not found" });
+  }
+
+  users.users_list.splice(itemIndex, 1);
+
+  return res.status(204).send();
+});
