@@ -40,11 +40,16 @@ const findUserByName = (name) => {
   return users["users_list"].filter((user) => user["name"] === name);
 };
 
+const generateId = () => {
+  return Math.random().toString(36).substring(2, 8);
+};
+
 const findUserByNameAndJob = (name, job) => {
     return users["users_list"].filter((user) => (user["job"] === job && user["name"] === name));
 };
 
 const addUser = (user) => {
+  user.id = generateId();
   users["users_list"].push(user);
   return user;
 };
@@ -96,8 +101,8 @@ app.get("/users/:id", (req, res) => {
 
 app.post("/users", (req, res) => {
   const userToAdd = req.body;
-  addUser(userToAdd);
-  res.send();
+  const newUser = addUser(userToAdd);
+  res.status(201).send(newUser);
 });
 
 app.delete("/users/:id", (req, res) => {
